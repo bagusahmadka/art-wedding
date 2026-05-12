@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-primary: "Playfair Display", serif;
+  --font-secondary: "Montserrat", sans-serif;
+  
+  --color-primary: #7C2D12;
+  --color-secondary: #111827;
+  --color-background: #FAF9F6;
+  --color-accent: #D97706;
+  --color-text: #1F2937;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-text font-secondary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-8 py-3 rounded-none tracking-widest uppercase transition-all hover:bg-secondary border border-primary;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary px-8 py-3 rounded-none tracking-widest uppercase transition-all hover:bg-primary hover:text-white;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-24;
+  }
+
+  .art-card {
+    @apply bg-white border border-gray-200 p-8 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .gallery-frame {
+    @apply relative p-4 bg-white shadow-lg border-b-8 border-r-8 border-gray-800;
+  }
+}
+
+/* Custom Artistic Utilities */
+.brush-stroke {
+  position: relative;
+}
+
+.brush-stroke::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-accent);
+  opacity: 0.3;
+  z-index: -1;
+  border-radius: 50%;
+}
